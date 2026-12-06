@@ -237,7 +237,16 @@ svg .hzp:hover{filter:brightness(1.06)}
 @media (prefers-reduced-motion:reduce){.obj{animation:none}.fi3{transition:none}}
 .katex{font-size:1.04em}.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .opts button .katex-display{margin:.2em 0}
-.fml{background:#fff;border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:10px;padding:6px 12px;margin:.6em 0}
+.fml,.calc-box{background:#fff;border:1px solid #C8DAEC;border-left:5px solid var(--yellow);border-radius:11px;padding:13px 16px;margin:1em 0;box-shadow:0 3px 12px rgba(38,63,119,.045);overflow-x:auto}
+.calc-box{display:grid;gap:9px}.calc-box>.calc-label{font-size:.78rem;font-weight:800;letter-spacing:.045em;text-transform:uppercase;color:var(--blue1);border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:1px}
+.calc-box>.calc-line{display:block;min-height:1.7em;padding:3px 0;line-height:1.75}.calc-box>.calc-line+.calc-line{border-top:1px dotted #DCE7F2;padding-top:9px}
+.calc-box .katex-display,.fml .katex-display{margin:.55em 0;text-align:left}.calc-box .katex-display>.katex,.fml .katex-display>.katex{text-align:left}
+.calc-box.result,.fml.result{border-left-color:var(--good);background:#F8FCFA}.calc-box.result>.calc-label{color:var(--good)}
+.calc-explain{margin:1em 0 .35em;color:var(--ink);max-width:86ch}.calc-after{margin:.35em 0 1em;color:var(--ink);max-width:86ch}
+.calc-table{border:1px solid #C8DAEC;border-left:5px solid var(--sky);border-radius:11px;padding:10px;margin:1em 0;background:#fff;box-shadow:0 3px 12px rgba(38,63,119,.04)}
+.calc-table table{margin:0}.calc-table .man th,.calc-table .man td{padding-top:9px;padding-bottom:9px;vertical-align:top}.calc-table .man tr+tr td{border-top-color:#DCE7F2}
+.calc-table:before{content:"Tabel perhitungan langkah demi langkah";display:block;font-size:.78rem;font-weight:800;letter-spacing:.045em;text-transform:uppercase;color:var(--blue1);padding:1px 4px 8px}
+.widget .out{line-height:1.9}.widget .out br{display:block;content:"";margin-top:7px}.why .calc-box{background:#F8FBFE;margin:.8em 0;box-shadow:none}.why .calc-line{font-size:.9rem}
 .thm{background:#fff;border:1.5px solid var(--pale);border-radius:12px;margin:.8em 0;overflow:hidden}
 .thm>b:first-child{display:block;background:var(--blue2);color:#fff;padding:5px 12px;font-size:.88rem}
 .thm>div{padding:8px 12px}
@@ -251,7 +260,7 @@ svg .hzp:hover{filter:brightness(1.06)}
 .ukey .uq{margin-bottom:6px}.ukey ul{margin:4px 0 4px 18px;padding:0}.ukey .ua{background:var(--goodbg,#eaf7ef);border-radius:8px;padding:6px 10px;margin:6px 0}
 .ukey .uwrong summary{cursor:pointer;color:var(--blue2,#315A96);font-size:.9rem}
 .man th.rm{text-align:left}
-.man td.rm{text-align:left;font-size:.78rem;color:var(--muted,#52627f);white-space:normal;min-width:130px;max-width:220px}
+.man td.rm{text-align:left;font-size:.82rem;line-height:1.55;color:var(--muted,#52627f);white-space:normal;min-width:160px;max-width:260px}
 .man td:first-child{white-space:nowrap}
 .calc select{font:inherit;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;width:100%;background:#fff}
 .calc input[type=range]{padding:0}
@@ -271,6 +280,16 @@ tr.neg td.v{color:var(--bad)}
 .box.ext-note,.note.ext-note{border-left:4px solid #f0a64a;background:#fffaf2}
 .fix{border-left:4px solid var(--bad);background:#fff6f5;border-radius:8px;padding:8px 12px;margin:.7em 0;font-size:.93rem}
 .fix b:first-child{color:var(--bad)}
+.learn{border:1px solid #BFD5EA;border-left:5px solid var(--sky);background:linear-gradient(135deg,#F8FCFF,#EDF6FD);border-radius:11px;padding:12px 14px;margin:.9em 0}
+.learn h4{font-size:1rem;margin-bottom:5px}.learn p{margin:.35em 0}.learn ol,.learn ul{margin:.35em 0}
+.derive{border:1px dashed var(--blue2);background:#fff;border-radius:10px;padding:10px 13px;margin:.8em 0}
+.derive summary{cursor:pointer;color:var(--navy);font-weight:750}.derive[open] summary{margin-bottom:7px}
+.symbols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px;margin:.65em 0}
+.symbols div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px}.symbols b{color:var(--navy)}
+.method{counter-reset:m;display:grid;gap:7px;margin:.7em 0}.method>div{counter-increment:m;position:relative;padding:8px 10px 8px 40px;border:1px solid var(--line);border-radius:9px;background:#fff}.method>div:before{content:counter(m);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;text-align:center;line-height:22px;font-weight:800;font-size:.78rem}
+.check{border-left:4px solid var(--good);background:var(--goodbg);border-radius:8px;padding:8px 12px;margin:.7em 0}.assume{border-left:4px solid #B16B00;background:#FFF5E2;border-radius:8px;padding:8px 12px;margin:.7em 0}
+.source-error{border-left:4px solid var(--bad);background:var(--badbg);border-radius:8px;padding:8px 12px;margin:.7em 0}.site-error{border-left:4px solid #7A3FB0;background:#F3EAFB;border-radius:8px;padding:8px 12px;margin:.7em 0}
+.coach{font-size:.9rem}.coach b{color:var(--navy)}
 .conf{display:inline-block;font-size:.7rem;font-weight:800;border-radius:99px;padding:1px 9px;margin-left:4px;vertical-align:1px}
 .conf.c1{background:var(--goodbg);color:var(--good)}.conf.c2{background:var(--ytint);color:#7a7410;border:1px solid #d8d47a}.conf.c3{background:var(--badbg);color:var(--bad)}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:.6em 0}
@@ -292,12 +311,33 @@ tr.neg td.v{color:var(--bad)}
 </style>
 </head>
 <body class="cat">
-<div class="top"><div class="wrap"><div><span class="tag">Persiapan UAS · TA3104</span><h1>Analisis Investasi Tambang</h1><div class="sub">Bedah tuntas Bahan Ajar UAS, pola soal, dan seluruh materi kuliah (Introduction sampai Project Evaluation Part 02, tabel faktor bunga, dan BAB 2 Persamaan Dasar). Ditambah slide pasca-UTS dosen (sensitivitas, aliran kas, depresiasi, amortisasi, dolar konstan-tereskalasi, reinvestasi alat dan leverage). Topik tanpa slide (pajak dan royalti) diberi label <span class="ext">di luar slide</span>.</div></div><div class="tools"><label><input type="checkbox" id="openAll"> Buka semua kartu di tab ini</label><a class="go" href="latsol.html">Latihan soal + pembahasan →</a><span class="hint">Kata <u style="text-decoration-style:dotted">bergaris titik-titik</u> dan titik grafik bisa di-hover atau diketuk. Desimal memakai koma seperti di slide.</span></div></div></div>
-<nav class="tabs"><div class="wrap" role="tablist"><button data-tab="peta">Peta UAS</button><button data-tab="t1">1 · Konsep Investasi</button><button data-tab="t2">2 · Nilai Waktu Uang</button><button data-tab="t3">3 · Persamaan Dasar</button><button data-tab="t4">4 · Evaluasi Proyek I</button><button data-tab="t5">5 · NPV, IRR, BCR</button><button data-tab="t6">6 · Inflasi &amp; Eskalasi</button><button data-tab="t7">7 · Aliran Kas &amp; Depresiasi</button><button data-tab="t8">8 · Pajak &amp; Royalti</button><button data-tab="t9">9 · Reinvestasi &amp; Leverage</button><button data-tab="t10">10 · Analisis Sensitivitas</button><button data-tab="t11">11 · Bedah Studi Kasus</button><button data-tab="t12">12 · Lembar Rumus</button></div></nav>
+<div class="top"><div class="wrap"><div><span class="tag">Persiapan UAS · TA3104</span><h1>Analisis Investasi Tambang</h1><div class="sub"><b>Ruang lingkup terkonfirmasi:</b> Week 1-7 adalah materi pendukung; Week 8 dan seterusnya adalah materi inti UAS. Workspace tetap mengajarkan fondasi lengkap, lalu memprioritaskan analisis inkremental, sensitivitas, aliran kas, depresiasi-amortisasi, dolar konstan-tereskalasi, reinvestasi, leverage, pajak, dan royalti.</div></div><div class="tools"><label><input type="checkbox" id="openAll"> Buka semua kartu di tab ini</label><a class="go" href="latsol.html">Latihan soal + pembahasan →</a><span class="hint">Label PENDUKUNG dan INTI menunjukkan prioritas UAS, bukan topik yang boleh dilewati. Desimal memakai koma seperti di slide.</span></div></div></div>
+<nav class="tabs"><div class="wrap" role="tablist"><button data-tab="peta">Peta UAS</button><button data-tab="t1">1 · Konsep <small>PENDUKUNG</small></button><button data-tab="t2">2 · TVM <small>PENDUKUNG</small></button><button data-tab="t3">3 · Persamaan <small>PENDUKUNG</small></button><button data-tab="t4">4 · Evaluasi I <small>PENDUKUNG</small></button><button data-tab="t5">5 · NPV/IRR <small>PENDUKUNG</small></button><button data-tab="inc">Week 8 · Inkremental <small>INTI</small></button><button data-tab="t6">Inflasi &amp; Eskalasi <small>INTI</small></button><button data-tab="t7">Cash Flow &amp; Depresiasi <small>INTI</small></button><button data-tab="t8">Pajak &amp; Royalti <small>INTI</small></button><button data-tab="t9">Reinvestasi &amp; Leverage <small>INTI</small></button><button data-tab="t10">Sensitivitas <small>INTI</small></button><button data-tab="t11">Studi Kasus <small>INTI</small></button><button data-tab="t12">Lembar Rumus</button></div></nav>
 <main><div class="wrap">
 <section class="panel" id="peta">
 <div class="intro"><h2>Peta UAS TA3104 Analisis Investasi Tambang</h2>
 <p class="lead">Mulai di sini. Tab ini merangkum bentuk soal UAS 2024/2025, bobot tiap topik, jebakan yang berulang, strategi menjawab dengan sistem skor +2,5/−0,5, dan progres belajarmu. Soal lama dipakai sebagai penentu prioritas, bukan ramalan soal.</p><div class="toc"></div></div>
+
+<details class="topic" id="p-workspace" open><summary><h3>Cara memakai workspace ini sampai bisa mengerjakan soal baru</h3><span class="badge b2">Panduan belajar</span></summary><div class="body">
+<div class="learn"><h4>Bukan katalog rumus</h4><p>Analisis investasi selalu menjawab satu pertanyaan: <b>apakah manfaat ekonomi yang diterima pada waktu yang berbeda cukup untuk membayar seluruh pengorbanan dan tingkat pengembalian minimum?</b> Karena waktu berbeda, semua kas harus dibawa ke satu titik waktu sebelum dibandingkan.</p></div>
+<div class="method"><div><b>Terjemahkan cerita.</b> Pisahkan data yang diketahui, yang ditanya, unit, sudut pandang, dan asumsi. Jangan menghitung sebelum timeline jelas.</div><div><b>Gambar timeline.</b> Tahun 0 biasanya investasi negatif; kas operasi muncul di akhir tahun; nilai sisa dan pelepasan modal kerja muncul pada tahun terakhir.</div><div><b>Pilih ekuivalensi.</b> Satu kas memakai $P/F$ atau $F/P$; seri seragam memakai $P/A$, $F/A$, $A/P$, atau $A/F$; pola tak seragam didiskontokan satu per satu.</div><div><b>Hitung transparan.</b> Tulis rumus simbolik, substitusi angka beserta unit, faktor bunga, hasil antara, kemudian hasil akhir.</div><div><b>Uji jawaban.</b> Periksa tanda, unit, urutan besar, identitas faktor, dan hubungan logis seperti DPBP ≥ PBP serta NPV positif pada MARR berarti IRR di atas MARR untuk kas konvensional.</div></div>
+<h4>Bahasa simbol yang dipakai di seluruh workspace</h4><div class="symbols"><div><b>$P$</b><br>nilai sekarang, tahun 0</div><div><b>$F$</b><br>nilai masa depan, tahun $n$</div><div><b>$A$</b><br>kas seragam per periode</div><div><b>$i$</b><br>bunga/diskonto per periode</div><div><b>$n$</b><br>jumlah periode</div><div><b>$CF_t$</b><br>aliran kas pada akhir periode $t$</div><div><b>$i^*$</b><br>MARR/hurdle rate</div><div><b>$T$</b><br>tarif pajak</div></div>
+<div class="assume"><b>Aturan unit.</b> Persen harus diubah ke desimal di rumus: 10% = 0,10. Tingkat bunga dan periode harus sejenis: bunga per bulan memakai jumlah bulan. Jangan menjumlah rupiah dengan dolar atau ton dengan BCM.</div>
+<h4>Empat lapis penguasaan</h4><ol><li><b>Intuisi:</b> jelaskan konsep dengan kata-kata tanpa rumus.</li><li><b>Mekanika:</b> hitung contoh yang polanya sama dengan materi.</li><li><b>Transfer:</b> ubah angka, timing, atau asumsi dan tentukan metode sendiri.</li><li><b>Audit:</b> temukan data hilang, konvensi alternatif, dan kesalahan sumber.</li></ol>
+<div class="check"><b>Kriteria siap ujian.</b> Kamu siap bila dapat membangun timeline dan tabel kas dari paragraf soal, memilih faktor tanpa menebak, menjelaskan setiap angka antara, serta mempertahankan asumsi yang konsisten.</div>
+</div></details>
+
+<details class="topic" id="p-evidence"><summary><h3>Cara membaca status kebenaran dan asumsi</h3><span class="badge">Audit sumber</span></summary><div class="body">
+<p>Website ini tidak menganggap slide maupun jawaban lama selalu benar. Setiap konflik harus ditempatkan dalam salah satu kategori berikut.</p>
+<div class="g4"><div class="box g"><h4>Terverifikasi</h4>Rumus atau angka cocok dengan sumber dan hitungan independen.</div><div class="box r"><h4>Kesalahan sumber</h4>Slide/naskah memuat faktor, angka, atau kesimpulan yang tidak mengikuti datanya.</div><div class="box"><h4>Kesalahan website</h4>Website salah menyalin, memakai ulang data, atau menghitung. Assignment 05 adalah contoh yang telah dikoreksi.</div><div class="box y"><h4>Ambigu</h4>Soal tidak menetapkan konvensi; jawaban harus menyebut asumsi dan, bila material, menunjukkan skenario alternatif.</div></div>
+<div class="assume"><b>Aturan ujian.</b> Jika konvensi dosen berbeda dari buku teks, tulis konvensi yang dipakai dan terapkan konsisten. Jika data tidak cukup, jangan menyembunyikan asumsi di dalam angka.</div>
+</div></details>
+
+<details class="topic" id="p-scope" open><summary><h3>Prioritas belajar berdasarkan ruang lingkup UAS terkonfirmasi</h3><span class="badge b2">Week 8+ = inti</span></summary><div class="body">
+<div class="g2"><div class="box"><h4>Week 1-7 · Pendukung</h4><p>Konsep investasi, time value of money, faktor bunga, PW/AW/FW, Average ROR, payback, NPV, IRR, BCR, dan PVR.</p><p><b>Target:</b> mampu memakai alat ini tanpa ragu karena semuanya menjadi bahasa hitung materi inti.</p></div><div class="box y"><h4>Week 8+ · Inti UAS</h4><p>Analisis inkremental, sensitivitas, aliran kas proyek, depresiasi-amortisasi, pajak-royalti, dolar konstan/nominal, reinvestasi, leverage, dan studi kasus terpadu.</p><p><b>Target:</b> mampu membangun model, memilih alternatif/portofolio, mengaudit asumsi, dan mempertahankan keputusan.</p></div></div>
+<div class="method"><div>Selesaikan diagnosis fondasi Week 1-7; ulangi hanya topik yang belum lancar.</div><div>Pelajari Week 8 incremental sebelum topik inti lain karena ia mengubah “layak sendiri” menjadi “pilihan terbaik”.</div><div>Kuasai Week 9-13 melalui model kas terpadu, bukan hafalan terpisah.</div><div>Gunakan studi kasus dan latihan core untuk simulasi UAS penuh.</div></div>
+<div class="check"><b>Alokasi waktu yang disarankan:</b> 25-35% untuk fondasi Week 1-7 dan 65-75% untuk Week 8+ serta latihan terpadu. Jika faktor bunga atau NPV belum otomatis, naikkan sementara porsi fondasi.</div>
+</div></details>
 
 <details class="topic" id="p-format" open><summary><h3>Bentuk soal UAS 2024/2025</h3><span class="badge">Mulai di sini</span></summary><div class="body">
 <div class="kv"><div><b>30 soal</b><span>pilihan ganda, setiap soal bisa memiliki lebih dari satu jawaban benar</span></div><div><b>+2,5 / −0,5</b><span>nilai per soal pilihan ganda: benar +2,5, salah −0,5</span></div><div><b>1 soal uraian</b><span>studi kasus kelayakan lengkap (NPV, IRR, payback, sensitivitas harga)</span></div><div><b>Tutup buku</b><span>tidak boleh membuka catatan, jadi rumus harus hafal</span></div></div>
@@ -659,16 +699,26 @@ tr.neg td.v{color:var(--bad)}
 </div></details>
 
 <details class="topic" id="t4-a05"><summary><h3>Assignment 05: tiga alternatif dumptruck (i = 10%)</h3><span class="badge b2">Latihan slide</span></summary><div class="body">
-<p>PT Batubara Abadi memilih: (1) membeli dumptruck diesel baru berkapasitas sama, (2) membeli dumptruck EV berkapasitas lebih besar, (3) meneruskan dumptruck eksisting. Aliran kas sama dengan A, B, C di atas (investasi 50 juta). Ketiganya <b>mutually exclusive</b>: hanya satu yang dipilih.</p>
+<div class="site-error"><b>Koreksi website.</b> Versi lama memakai ulang data contoh A/B/C pada halaman sebelumnya. Assignment 05 mempunyai tabel kas sendiri; angka berikut sudah dihitung ulang dari tabel asli tugas.</div>
+<p>PT Batubara Abadi memilih: (1) membeli dumptruck diesel baru, (2) membeli dumptruck EV baru, atau (3) meneruskan dumptruck eksisting. Ketiganya <b>mutually exclusive</b>: hanya satu yang dipilih. Semua angka dalam juta rupiah; investasi terjadi pada tahun 0 dan penerimaan pada akhir tahun.</p>
+<div class="symbols"><div><b>$I=50$</b><br>investasi awal tiap alternatif</div><div><b>$CF_t$</b><br>aliran kas akhir tahun ke-$t$</div><div><b>$i=10\%$</b><br>tingkat diskonto/MARR</div><div><b>$PV_t$</b><br>$CF_t/(1+i)^t$</div></div>
+<div class="tw"><table class="num"><tr><th>Tahun</th><th>Alt. 1</th><th>Alt. 2</th><th>Alt. 3</th></tr><tr><td>0</td><td>-50</td><td>-50</td><td>-50</td></tr><tr><td>1</td><td>10</td><td>5</td><td>20</td></tr><tr><td>2</td><td>10</td><td>7,5</td><td>10</td></tr><tr><td>3</td><td>10</td><td>7,5</td><td>7,5</td></tr><tr><td>4</td><td>10</td><td>10</td><td>7,5</td></tr><tr><td>5</td><td>10</td><td>20</td><td>5</td></tr><tr><td>6</td><td>10</td><td>20</td><td>5</td></tr><tr><td>7</td><td>10</td><td>-</td><td>5</td></tr><tr><td>8</td><td>-</td><td>-</td><td>5</td></tr><tr><td>9</td><td>-</td><td>-</td><td>5</td></tr><tr><td>10</td><td>-</td><td>-</td><td>5</td></tr></table></div>
+<div class="derive"><b>Mengapa Average ROR-nya 40%, 40%, 50%?</b><p>Menurut konvensi slide, $\text{Average ROR}=(R/n-I/n)/(I/n)=(R-I)/I$. Total penerimaan Alt. 1 = 70, Alt. 2 = $5+7{,}5+7{,}5+10+20+20=70$, dan Alt. 3 = $20+10+7{,}5+7{,}5+6(5)=75$. Maka hasilnya masing-masing $(70-50)/50=40\%$, $40\%$, dan $(75-50)/50=50\%$.</p></div>
+<div class="assume"><b>Konvensi penting.</b> Ini adalah cara hitung slide. Definisi akuntansi umum dapat memakai laba setelah pajak dan investasi rata-rata berdasarkan nilai buku, sehingga hasilnya dapat berbeda.</div>
 <div class="tw"><table class="num"><tr><th>Kriteria (i = 10%)</th><th>Alt. 1 (A)</th><th>Alt. 2 (B)</th><th>Alt. 3 (C)</th></tr>
-<tr><td>Average ROR (cara slide)</td><td>40,00%</td><td>9,00%</td><td>2,00%</td></tr>
-<tr><td>Payback tidak terdiskonto</td><td>5,00 tahun</td><td>4,00 tahun</td><td>9,00 tahun</td></tr>
-<tr><td>Discounted payback 10%</td><td>tidak tercapai</td><td>tidak tercapai</td><td>tidak tercapai</td></tr>
-<tr><td>NPV 10% (juta)</td><td>−1,316</td><td>−6,608</td><td>−17,857</td></tr>
-<tr><td>IRR</td><td>9,20%</td><td>3,56%</td><td>0,38%</td></tr></table></div>
+<tr><td>Average ROR (cara slide)</td><td>40,00%</td><td>40,00%</td><td>50,00%</td></tr>
+<tr><td>Payback tidak terdiskonto</td><td>5,00 tahun</td><td>5,00 tahun</td><td>5,00 tahun</td></tr>
+<tr><td>Discounted payback 10%</td><td>tidak tercapai</td><td>tidak tercapai</td><td>8,93 tahun</td></tr>
+<tr><td>NPV 10% (juta)</td><td>−1,316</td><td>−3,083</td><td>+2,077</td></tr>
+<tr><td>Keputusan pada 10%</td><td>tidak layak</td><td>tidak layak</td><td>layak</td></tr></table></div>
 <p><b>Cara manual NPV dan IRR alternatif A</b>:</p>
 <p><b>Cara cepat (A seragam):</b> $NPV_A=-50+10(P/A,10\%,7)=-50+10(4{,}8684)=-1{,}316$. IRR: $(P/A,i,7)=50/10=5{,}0$; dari tabel $(P/A,9\%,7)=5{,}0330$ dan $(P/A,10\%,7)=4{,}8684$ → $i=9+\dfrac{5{,}0330-5{,}0}{5{,}0330-4{,}8684}=9{,}20\%$.</p><p>Cara tabel (berlaku juga untuk B dan C yang tidak seragam):</p><div class="tw"><table class="num man"><tr><th>Tahun t</th><th>Aliran kas CF</th><th>(P/F, 10%, t) = 1/(1+i)<sup>t</sup></th><th>PV = CF × (P/F)</th><th>PV kumulatif</th></tr><tr><td>0</td><td>−50,000</td><td>1,0000</td><td>−50,000</td><td>−50,000</td></tr><tr><td>1</td><td>10,000</td><td>0,9091</td><td>9,091</td><td>−40,909</td></tr><tr><td>2</td><td>10,000</td><td>0,8264</td><td>8,264</td><td>−32,645</td></tr><tr><td>3</td><td>10,000</td><td>0,7513</td><td>7,513</td><td>−25,132</td></tr><tr><td>4</td><td>10,000</td><td>0,6830</td><td>6,830</td><td>−18,302</td></tr><tr><td>5</td><td>10,000</td><td>0,6209</td><td>6,209</td><td>−12,093</td></tr><tr><td>6</td><td>10,000</td><td>0,5645</td><td>5,645</td><td>−6,448</td></tr><tr><td>7</td><td>10,000</td><td>0,5132</td><td>5,132</td><td>−1,316</td></tr><tr class="hi"><td colspan="3">NPV A @10% = Σ PV</td><td>−1,316</td><td></td></tr></table></div><div class="tw"><table class="num man"><tr><th>t</th><th>CF</th><th>(P/F, 5%, t)</th><th>PV @5%</th><th>(P/F, 10%, t)</th><th>PV @10%</th></tr><tr><td>0</td><td>−50,000</td><td>1,0000</td><td>−50,000</td><td>1,0000</td><td>−50,000</td></tr><tr><td>1</td><td>10,000</td><td>0,9524</td><td>9,524</td><td>0,9091</td><td>9,091</td></tr><tr><td>2</td><td>10,000</td><td>0,9070</td><td>9,070</td><td>0,8264</td><td>8,264</td></tr><tr><td>3</td><td>10,000</td><td>0,8638</td><td>8,638</td><td>0,7513</td><td>7,513</td></tr><tr><td>4</td><td>10,000</td><td>0,8227</td><td>8,227</td><td>0,6830</td><td>6,830</td></tr><tr><td>5</td><td>10,000</td><td>0,7835</td><td>7,835</td><td>0,6209</td><td>6,209</td></tr><tr><td>6</td><td>10,000</td><td>0,7462</td><td>7,462</td><td>0,5645</td><td>5,645</td></tr><tr><td>7</td><td>10,000</td><td>0,7107</td><td>7,107</td><td>0,5132</td><td>5,132</td></tr><tr class="hi"><td colspan="2">NPV</td><td></td><td>7,863</td><td></td><td>−1,316</td></tr></table></div><p><b>Interpolasi linear:</b> $i=i_1+(i_2-i_1)\dfrac{NPV_1}{NPV_1-NPV_2}=5\%+5\%\times\dfrac{7{,}863}{7{,}863-(-1{,}316)}=9{,}28\%$. Nilai tepat (iterasi lebih rapat) 9,20%; selisih kecil karena NPV tidak linear terhadap i. Di ujian, interpolasi antara dua laju yang mengapit sudah cukup.</p>
-<div class="key">Payback biasa memilih B (paling cepat), average ROR memilih A. Dengan nilai waktu uang 10% <b>tidak ada</b> alternatif yang mengembalikan investasi; A paling mendekati layak (NPV paling kecil negatifnya). Rekomendasi bergantung pada apakah "tidak berinvestasi" termasuk pilihan; jika harus memilih satu, A.</div>
+<h4>Discounted payback Alternative 3 - langkah yang menentukan</h4>
+<p>Diskontokan setiap kas dengan $(P/F,10\%,t)=1/(1{,}10)^t$. Sampai akhir tahun 8, PV kumulatif masih $-1{,}970$ juta. PV kas tahun 9 adalah $5(0{,}4241)=2{,}120$ juta, sehingga titik pulang berada di antara tahun 8 dan 9.</p>
+<div class="fml">$$DPBP=8+\frac{1{,}970}{2{,}120}=8{,}9295\approx8{,}93\text{ tahun}$$</div>
+<p>Setelah kas tahun 10 ikut dihitung, $NPV_C=-50+\sum_{t=1}^{10}CF_t(P/F,10\%,t)=+2{,}077$ juta. Sebaliknya $NPV_A=-1{,}316$ dan $NPV_B=-3{,}083$ juta.</p>
+<div class="check"><b>Cek kewajaran.</b> Discounted payback hanya mungkin tercapai dalam umur proyek bila NPV pada tingkat diskonto yang sama tidak negatif. Karena hanya NPV Alternative 3 yang positif, hasil “hanya C mencapai DPBP” konsisten.</div>
+<div class="key"><b>Keputusan:</b> PBP biasa tidak membedakan ketiganya karena semuanya 5 tahun. Average ROR dan analisis nilai waktu uang sama-sama memilih <b>Alternative 3</b>. C adalah satu-satunya alternatif yang layak pada MARR 10%.</div>
 </div></details>
 </section>
 <section class="panel" id="t5">
@@ -737,6 +787,92 @@ tr.neg td.v{color:var(--bad)}
 <div class="widget sim" id="wCross"><div class="wt">Kurva NPV proyek A dan B</div><div class="calc"><label>i* (%)<input type="range" name="i" min="0" max="35" step="0.5" value="15"></label></div><div class="plot"></div><div class="out"></div></div>
 <div data-pick="kriteria"></div>
 </div></details>
+</section>
+<section class="panel" id="inc">
+<div class="intro"><h2>Week 8 · Analisis Inkremental <span class="badge b2">INTI UAS</span></h2><p class="lead">Analisis kelayakan individual menjawab “apakah proyek ini layak?”. Analisis inkremental menjawab pertanyaan yang lebih sulit: “jika pilihan dasar sudah layak, apakah tambahan investasi untuk alternatif yang lebih mahal juga layak?”</p><div class="toc"></div></div>
+
+<details class="topic" id="inc-found"><summary><h3>Intuisi, jenis keputusan, dan mengapa IRR terbesar belum tentu terbaik</h3><span class="badge">Konsep inti</span></summary><div class="body">
+<p><b>Mutually exclusive</b> berarti hanya satu alternatif dapat dipilih, misalnya metode penambangan A atau B. <b>Non-mutually exclusive</b> berarti beberapa proyek boleh dipilih sekaligus selama modal cukup, misalnya portofolio proyek eksplorasi.</p>
+<div class="learn"><h4>Prinsip marginal</h4><p>Urutkan alternatif dari investasi terkecil. Alternatif murah menjadi dasar. Selisih kas alternatif mahal terhadap murah adalah “proyek tambahan”. Jika tambahan investasi itu menghasilkan return minimal sebesar MARR, naik kelas ke alternatif mahal; jika tidak, tetap pada alternatif murah.</p></div>
+<div class="symbols"><div><b>$CF_{A,t}$</b><br>kas alternatif dasar A pada $t$</div><div><b>$CF_{B,t}$</b><br>kas alternatif penantang B</div><div><b>$\Delta CF_t$</b><br>$CF_{B,t}-CF_{A,t}$</div><div><b>$i^*$</b><br>MARR/return minimum</div><div><b>$\Delta NPV$</b><br>$NPV_B-NPV_A$</div><div><b>$\Delta IRR$</b><br>IRR dari aliran kas selisih</div></div>
+<div class="warn"><b>Jebakan penting.</b> IRR total B yang lebih kecil daripada IRR total A tidak otomatis membuat B lebih buruk. B dapat menciptakan NPV lebih besar karena menanam lebih banyak modal pada return tambahan yang masih di atas MARR.</div>
+</div></details>
+
+<details class="topic" id="inc-process"><summary><h3>Algoritma keputusan mutually exclusive</h3><span class="badge">Wajib dikuasai</span></summary><div class="body">
+<div class="method"><div>Samakan sudut pandang, satuan uang, tahun dasar, dan horizon analisis.</div><div>Uji kelayakan setiap alternatif secara individual. Buang alternatif yang tidak memenuhi syarat minimum.</div><div>Urutkan alternatif layak berdasarkan investasi awal dari kecil ke besar.</div><div>Hitung aliran kas incremental: penantang dikurangi dasar, periode demi periode.</div><div>Evaluasi incremental dengan NPV, IRR/GROR, atau rasio pada MARR yang sama.</div><div>Jika incremental layak, penantang menjadi dasar baru; jika tidak, pertahankan dasar lama.</div><div>Ulangi sampai semua alternatif dibandingkan.</div></div>
+<div class="fml">$$\Delta CF_t=CF_{B,t}-CF_{A,t}$$</div>
+<div class="fml">$$\Delta NPV=\sum_{t=0}^{n}\frac{\Delta CF_t}{(1+i^*)^t}=NPV_B-NPV_A$$</div>
+<div class="check"><b>Aturan keputusan:</b> pilih B atas A bila $\Delta NPV&gt;0$, atau bila incremental cash flow konvensional mempunyai $\Delta IRR&gt;i^*$. Untuk rasio, gunakan <i>incremental</i> PVR/BCR, bukan sekadar rasio total terbesar.</div>
+</div></details>
+
+<details class="topic" id="inc-ror"><summary><h3>Contoh 1 · Incremental ROR pabrik</h3><span class="badge">Hitungan lengkap</span></summary><div class="body">
+<p>Alternatif A membutuhkan USD150 juta pada tahun 0 dan memberi USD60 juta pada akhir tahun 1-8. Alternatif B membutuhkan USD200 juta pada tahun 0, tambahan USD150 juta pada tahun 1, serta memberi USD60 juta tahun 1 dan USD120 juta tahun 2-8. MARR 12%.</p>
+<h4>Langkah 1 · Uji setiap alternatif</h4>
+<div class="fml">$$0=-150+60(P/A,i,8)$$</div>
+<div class="fml result">$$IRR_A=36{,}724\%&gt;12\%$$</div>
+<p>Pada B, kas bersih tahun 1 adalah penerimaan 60 dikurangi investasi lanjutan 150, yaitu $-90$.</p>
+<div class="fml">$$0=-200-90(P/F,i,1)+120(P/A,i,7)(P/F,i,1)$$</div>
+<div class="fml result">$$IRR_B=28{,}624\%&gt;12\%$$</div>
+<p>Keduanya layak sendiri. Membandingkan 36,724% dengan 28,624% belum menjawab pilihan terbaik karena skala investasinya berbeda.</p>
+<h4>Langkah 2 · Bentuk kas B-A</h4>
+<div class="tw"><table class="num man"><tr><th>Tahun</th><th>A</th><th>B</th><th>$\Delta=B-A$</th></tr><tr><td>0</td><td>-150</td><td>-200</td><td>-50</td></tr><tr><td>1</td><td>+60</td><td>-90</td><td>-150</td></tr><tr><td>2-8</td><td>+60/tahun</td><td>+120/tahun</td><td>+60/tahun</td></tr></table></div>
+<div class="fml">$$0=-50-150(P/F,i,1)+60(P/A,i,7)(P/F,i,1)$$</div>
+<div class="fml result">$$IRR_{B-A}=20{,}996\%\approx21{,}00\%&gt;12\%$$</div>
+<div class="key"><b>Keputusan:</b> tambahan investasi dari A ke B menghasilkan sekitar 21%, lebih tinggi dari MARR. Pilih <b>B</b>, walaupun IRR total B lebih kecil daripada IRR total A.</div>
+</div></details>
+
+<details class="topic" id="inc-npv"><summary><h3>Contoh 2 · Incremental NPV dan alternatif berumur berbeda</h3><span class="badge">Hitungan lengkap</span></summary><div class="body">
+<p>Alternatif A: investasi 182, penerimaan 100 pada tahun 1-3. Alternatif B: investasi 250, penerimaan 184 pada tahun 1-2. Satuan ribu USD dan MARR 20%.</p>
+<div class="fml">$$NPV_A=-182+100(P/A,20\%,3)$$</div>
+<div class="fml result">$$NPV_A=-182+100(2{,}106481)=28{,}648$$</div>
+<div class="fml">$$NPV_B=-250+184(P/A,20\%,2)$$</div>
+<div class="fml result">$$NPV_B=-250+184(1{,}527778)=31{,}111$$</div>
+<div class="fml result">$$\Delta NPV=NPV_B-NPV_A=31{,}111-28{,}648=2{,}463&gt;0$$</div>
+<div class="key">Pilih <b>B</b>. NPV langsung dapat dibandingkan karena keduanya dinilai pada tahun 0. Untuk NAV/NFV dengan umur berbeda, gunakan horizon bersama atau asumsi pengulangan yang dinyatakan jelas.</div>
+<div class="assume"><b>Koreksi konseptual terhadap slide.</b> Memanjangkan alternatif pendek dengan kas nol adalah satu asumsi, bukan aturan universal. Alternatif dapat pula diulang, diganti, atau berhenti; pilih asumsi yang sesuai kenyataan dan samakan horizon.</div>
+</div></details>
+
+<details class="topic" id="inc-start"><summary><h3>Contoh 3 · Starting date berbeda</h3><span class="badge">Timeline wajib</span></summary><div class="body">
+<p>Alternatif B mengeluarkan 300 pada tahun 2 dan 400 pada tahun 3, lalu menerima 200 per tahun pada tahun 4-12. Alternatif C memberi nilai bersih +150 pada tahun 0. MARR 15%. Semua kas harus dibandingkan pada tanggal yang sama.</p>
+<div class="fml">$$NPV_B=-300(P/F,15\%,2)-400(P/F,15\%,3)+200(P/A,15\%,9)(P/F,15\%,3)$$</div>
+<div class="fml result">$$NPV_B\approx137{,}6$$</div>
+<div class="fml result">$$NPV_C=150$$</div>
+<div class="fml result">$$\Delta NPV_{B-C}=137{,}6-150=-12{,}4&lt;0$$</div>
+<p>Untuk IRR incremental, bentuk kas B-C: $-150$ pada tahun 0, $-300$ tahun 2, $-400$ tahun 3, dan $+200$ tahun 4-12.</p>
+<div class="fml">$$0=-150-300(P/F,i,2)-400(P/F,i,3)+200(P/A,i,9)(P/F,i,3)$$</div>
+<div class="fml result">$$IRR_{B-C}\approx14{,}56\%&lt;15\%$$</div>
+<div class="key">Tambahan investasi B atas C tidak memenuhi MARR. Pilih <b>C</b>. NPV dan incremental IRR memberikan keputusan yang sama.</div>
+</div></details>
+
+<details class="topic" id="inc-ratio"><summary><h3>Incremental PVR dan B/C ratio</h3><span class="badge">Rasio</span></summary><div class="body">
+<p>Rasio total berguna untuk efisiensi modal, tetapi untuk alternatif mutually exclusive keputusan harus diuji pada selisih kas. Penyebut harus berisi present worth biaya incremental yang benar-benar diperlukan untuk berpindah alternatif.</p>
+<div class="fml">$$PVR=\frac{NPV}{PW\text{ cost}},\qquad BCR=PVR+1$$</div>
+<div class="fml">$$\Delta PVR=\frac{NPV_B-NPV_A}{PW(\text{incremental cost }B-A)}$$</div>
+<div class="check">Jika $\Delta PVR&gt;0$ atau $\Delta BCR&gt;1$, tambahan investasi diterima. Rasio total terbesar saja dapat memberikan ranking yang salah untuk alternatif mutually exclusive.</div>
+</div></details>
+
+<details class="topic" id="inc-non"><summary><h3>Non-mutually exclusive · memilih portofolio di bawah batas modal</h3><span class="badge">Core decision</span></summary><div class="body">
+<p>Jika beberapa proyek boleh dipilih sekaligus, objek keputusan bukan lagi satu proyek, melainkan <b>kombinasi proyek</b>. Dengan modal terbatas, hitung total investasi dan total NPV setiap kombinasi yang feasible.</p>
+<div class="tw"><table class="num"><tr><th>Proyek</th><th>Investasi</th><th>NPV @8%</th><th>PVR</th></tr><tr><td>A</td><td>3.000</td><td>670,045</td><td>0,223</td></tr><tr><td>B</td><td>2.000</td><td>558,979</td><td>0,279</td></tr><tr><td>C</td><td>1.000</td><td>624,764</td><td>0,625</td></tr></table></div>
+<p>Jika modal tersedia 3.000, pilihan feasible utama adalah A sendiri atau B+C.</p>
+<div class="fml result">$$NPV_{B+C}=558{,}979+624{,}764=1.183{,}744$$</div>
+<div class="fml result">$$1.183{,}744&gt;670{,}045=NPV_A$$</div>
+<div class="key">Pilih <b>B dan C</b>. PVR membantu menyusun ranking ketika proyek dapat dibagi/diambil berurutan, tetapi untuk proyek indivisible solusi final tetap harus mengecek kombinasi feasible.</div>
+<div class="source-error"><b>Pelurusan kalimat slide.</b> Bukan berarti “NPV kurang akurat”. NPV tiap proyek tetap benar. Yang keliru adalah memilih satu proyek dengan NPV individual terbesar tanpa menyelesaikan masalah keterbatasan modal sebagai masalah portofolio.</div>
+</div></details>
+
+<details class="topic" id="inc-gror"><summary><h3>Growth ROR dan reinvestasi</h3><span class="badge">Hitungan inti</span></summary><div class="body">
+<p>Growth ROR mengasumsikan kas antara direinvestasikan pada tingkat eksternal tertentu sampai horizon bersama. Setelah semua penerimaan dipindahkan ke tahun akhir, cari tingkat yang menumbuhkan investasi awal menjadi future worth tersebut.</p>
+<div class="fml">$$F=\sum_{t=1}^{n}CF_t(1+i_r)^{n-t}$$</div>
+<div class="fml">$$C(1+g)^n=F\quad\Rightarrow\quad g=\left(\frac FC\right)^{1/n}-1$$</div>
+<p>Untuk contoh A/B/C pada slide, horizon disamakan menjadi tahun 7 dan tingkat reinvestasi 8%.</p>
+<div class="fml result">$$F_A=6.289{,}813\Rightarrow GROR_A=(6.289{,}813/3.000)^{1/7}-1=11{,}156\%$$</div>
+<div class="fml result">$$F_B=4.385{,}641\Rightarrow GROR_B=(4.385{,}641/2.000)^{1/7}-1=11{,}870\%$$</div>
+<div class="fml result">$$F_C=2.784{,}561\Rightarrow GROR_C=(2.784{,}561/1.000)^{1/7}-1=15{,}754\%$$</div>
+<div class="fix"><b>Verifikasi independen.</b> Slide menampilkan sekitar 11,09%, 11,88%, dan 15,81%. Dengan future worth yang tercetak pada slide dan akar pangkat tujuh langsung, hasil lebih presisi adalah 11,156%, 11,870%, dan 15,754%. Ranking tidak berubah: C, B, A.</div>
+</div></details>
+
+<details class="topic" id="inc-check"><summary><h3>Checklist ujian dan jebakan analisis inkremental</h3><span class="badge">Ringkasan</span></summary><div class="body"><ul><li>Jangan memilih IRR total terbesar untuk alternatif mutually exclusive.</li><li>Selalu tulis arah pengurangan: penantang mahal dikurangi alternatif dasar.</li><li>Bandingkan semua kas pada tahun dasar dan horizon yang sama.</li><li>Untuk umur berbeda, nyatakan asumsi: cotermination, repeatability, atau replacement.</li><li>Untuk modal terbatas, evaluasi kombinasi proyek, bukan hanya ranking NPV individual.</li><li>Rasio incremental memakai incremental cost; jangan membagi dengan biaya total yang salah.</li><li>Growth ROR harus menyebut tingkat reinvestasi dan horizon akhir.</li></ul><div class="check"><b>Cek konsistensi:</b> pada data dan asumsi yang sama, incremental NPV, incremental ROR/GROR, dan incremental PVR/BCR seharusnya mengarah pada keputusan yang sama.</div></div></details>
 </section>
 <section class="panel" id="t6">
 <div class="intro"><h2>6 · Inflasi, eskalasi, dolar konstan dan dolar tereskalasi</h2>
@@ -1251,6 +1387,13 @@ tr.neg td.v{color:var(--bad)}
 <div class="intro"><h2>12 · Lembar rumus</h2>
 <p class="lead">Semua rumus untuk dihafal (ujian tutup buku), lengkap dengan arti setiap variabel. Kartu ditandai <span class="ext">di luar slide</span> bila rumusnya berasal dari referensi, bukan slide.</p><div class="toc"></div></div>
 
+<details class="topic" id="t12-decode" open><summary><h3>Cara membaca dan menurunkan rumus, bukan menghafal buta</h3><span class="badge b2">Decoder</span></summary><div class="body">
+<p>Setiap rumus dalam tab ini harus dibaca sebagai <b>persamaan nilai ekuivalen pada suatu waktu</b>. Huruf sebelum garis miring adalah nilai yang dicari; huruf sesudah garis miring adalah nilai yang diketahui. Contoh: $(P/A,i,n)$ berarti “berapa $P$ jika $A$, $i$, dan $n$ diketahui.”</p>
+<div class="symbols"><div><b>$P$</b><br>present value pada tahun 0 [mata uang]</div><div><b>$F$</b><br>future value pada akhir tahun $n$ [mata uang]</div><div><b>$A$</b><br>seri kas seragam akhir periode [mata uang/periode]</div><div><b>$G$</b><br>kenaikan aritmetik tetap [mata uang/periode]</div><div><b>$g$</b><br>laju pertumbuhan geometrik [desimal/periode]</div><div><b>$i$</b><br>bunga atau diskonto [desimal/periode]</div><div><b>$n$</b><br>jumlah periode [tanpa unit]</div><div><b>$CF_t$</b><br>kas pada akhir periode $t$ [mata uang]</div><div><b>$C$ atau $I$</b><br>cost/investasi awal [mata uang]</div><div><b>$S$ atau $L$</b><br>salvage/nilai sisa [mata uang]</div><div><b>$D_t$</b><br>depresiasi periode $t$ [mata uang/periode]</div><div><b>$T$</b><br>tarif pajak [desimal]</div></div>
+<div class="method"><div>Tentukan tanggal pembanding: sekarang, tahunan, atau masa depan.</div><div>Gambar semua panah kas dan beri tanda positif/negatif.</div><div>Pecah pola kompleks menjadi kas tunggal, seri seragam, dan gradien.</div><div>Pilih faktor berdasarkan nilai yang dicari/diketahui.</div><div>Hitung dan buktikan dengan cara alternatif atau identitas faktor.</div></div>
+<div class="check"><b>Identitas pemeriksa:</b> $(F/P)(P/F)=1$, $(F/A)(A/F)=1$, $(P/A)(A/P)=1$, dan $F=P(1+i)^n$. Jika tidak terpenuhi, faktor, $i$, atau $n$ salah.</div>
+</div></details>
+
 <details class="topic" id="t12-tvm"><summary><h3>Bunga dan faktor dasar</h3><span class="badge">Hafalkan</span></summary><div class="body">
 <div class="tw"><table><tr><th>Rumus</th><th>Variabel</th></tr>
 <tr><td>$\text{Rate}=\dfrac{\text{bunga per satuan waktu}}{\text{pinjaman awal}}\times100\%$</td><td>laju bunga dari data pinjaman</td></tr>
@@ -1274,6 +1417,18 @@ tr.neg td.v{color:var(--bad)}
 <tr><td>DCFROR (IRR)</td><td>$i$ dengan NPV = 0; interpolasi $i_1+(i_2-i_1)\dfrac{\text{NPV}_1}{\text{NPV}_1-\text{NPV}_2}$</td><td>&gt; $i^*$</td></tr>
 <tr><td>BCR</td><td>$\dfrac{\text{PW net revenue}}{\text{PW net cost}}$</td><td>&gt; 1</td></tr>
 <tr><td>PVR</td><td>$\dfrac{\text{NPV}}{\text{PW cost}}=\text{BCR}-1$</td><td>&gt; 0</td></tr></table></div>
+</div></details>
+
+<details class="topic" id="t12-inc" open><summary><h3>Week 8 · Analisis inkremental</h3><span class="badge b2">INTI UAS</span></summary><div class="body">
+<p>Gunakan rumus ini setelah semua alternatif sudah memakai tanggal dasar, umur analisis, satuan, dan konvensi tanda yang sama. Untuk alternatif lebih mahal $B$ terhadap alternatif dasar $A$, selalu bentuk selisih <b>penantang dikurangi dasar</b>.</p>
+<div class="tw"><table><tr><th>Tujuan</th><th>Rumus</th><th>Aturan keputusan</th></tr>
+<tr><td>Kas inkremental</td><td>$\Delta CF_t=CF_{B,t}-CF_{A,t}$</td><td>Jangan mencampur kas individual dan kas selisih.</td></tr>
+<tr><td>Nilai inkremental</td><td>$\Delta NPV=NPV_B-NPV_A=\sum_{t=0}^{n}\dfrac{\Delta CF_t}{(1+i^*)^t}$</td><td>Naik ke $B$ bila $\Delta NPV\ge0$.</td></tr>
+<tr><td>Incremental ROR</td><td>$0=\sum_{t=0}^{n}\dfrac{\Delta CF_t}{(1+\Delta IRR)^t}$</td><td>Naik ke $B$ bila $\Delta IRR\ge i^*$ dan akar ekonomisnya unik.</td></tr>
+<tr><td>Incremental PVR</td><td>$\Delta PVR=\dfrac{\Delta NPV}{PW(\text{biaya inkremental})}$; $\Delta BCR=1+\Delta PVR$</td><td>Naik bila $\Delta PVR\ge0$ atau $\Delta BCR\ge1$.</td></tr>
+<tr><td>Growth ROR</td><td>$F_H=\sum CF_t^+(1+r)^{H-t}$; $0=\sum\dfrac{CF_t^-}{(1+g)^t}+\dfrac{F_H}{(1+g)^H}$</td><td>$r$ = reinvestment rate, $H$ = horizon; layak bila $g\ge i^*$.</td></tr>
+<tr><td>Modal terbatas</td><td>$\max\sum_j x_jNPV_j$ dengan $\sum_jx_jI_j\le B$, $x_j\in\{0,1\}$</td><td>Bandingkan semua kombinasi yang feasible; jangan otomatis memilih satu NPV individual terbesar.</td></tr></table></div>
+<div class="check"><b>Urutan ujian:</b> buang alternatif individual yang tidak layak → urutkan investasi → pilih dasar termurah → hitung penantang minus dasar → uji selisih → pertahankan pemenang → ulangi. Untuk proyek non-mutually-exclusive dengan batas modal, optimalkan kombinasi proyek.</div>
 </div></details>
 
 <details class="topic" id="t12-esc"><summary><h3>Dolar konstan dan tereskalasi (slide minggu 12)</h3><span class="badge">Hafalkan</span></summary><div class="body">
@@ -1347,6 +1502,40 @@ tr.neg td.v{color:var(--bad)}
     }).observe(document.documentElement, { childList: true, subtree: true });
   }
   T.shuffle = function (a) { a = a.slice(); for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; } return a; };
+
+  /* ---------- presentasi hitungan: penjelasan di luar, proses matematis vertikal ---------- */
+  T.calcLayout = function (root) {
+    root = root || document;
+    $$('.fml', root).forEach(function (box) {
+      if (box.dataset.calc) return; box.dataset.calc = '1'; box.classList.add('calc-box');
+      var old = box.innerHTML, label = T.H('div', {class:'calc-label'}, /hasil|jawab|npv|irr|payback/i.test(box.textContent) ? 'Perhitungan dan hasil' : 'Rumus dan hubungan matematis');
+      var line = T.H('div', {class:'calc-line'}, old); box.innerHTML = ''; box.appendChild(label); box.appendChild(line);
+      if (/hasil|jawab|npv|irr|payback/i.test(box.textContent)) box.classList.add('result');
+    });
+    $$('table.man,table.num', root).forEach(function (table) { var w = table.closest('.tw'); if (w) w.classList.add('calc-table'); });
+    $$('p', root).forEach(function (p) {
+      if (p.dataset.calc || p.closest('.calc-box,.fml,.learn,.coach,.symbols,.method,.assume,.check,.source-error,.site-error,.note,.warn,.key,.fix,.thm,table,.widget,.intro')) return;
+      var html = p.innerHTML, dollars = (html.match(/\$/g) || []).length;
+      if (dollars < 2) return;
+      var dense = dollars >= 4 || /(?:=|×|\bdfrac|NPV|IRR|PBP|payback|faktor|interpolasi)/i.test(p.textContent);
+      if (!dense) return;
+      p.dataset.calc = '1';
+      var first = html.indexOf('$'), last = html.lastIndexOf('$') + 1;
+      if (first < 0 || last <= first) return;
+      var before = html.slice(0, first), math = html.slice(first, last), after = html.slice(last);
+      var plainBefore = T.H('div', null, before).textContent.trim(), plainAfter = T.H('div', null, after).textContent.trim();
+      var title = 'Langkah perhitungan';
+      var bm = before.match(/^\s*<b>(.*?)<\/b>\s*:?[\s\S]*$/i);
+      if (bm && T.H('div', null, bm[1]).textContent.trim().length < 80) { title = T.H('div', null, bm[1]).textContent.trim(); before = before.replace(/^\s*<b>.*?<\/b>\s*:?/i, ''); plainBefore = T.H('div', null, before).textContent.trim(); }
+      var box = T.H('div', {class:'calc-box' + (/hasil|jawab|npv|irr|payback/i.test(title + ' ' + plainAfter) ? ' result' : '')});
+      box.appendChild(T.H('div', {class:'calc-label'}, title));
+      math.split(/<br\s*\/?\s*>/i).filter(function (x) { return T.H('div', null, x).textContent.trim(); }).forEach(function (x) { box.appendChild(T.H('div', {class:'calc-line'}, x)); });
+      if (plainBefore) { var lead = T.H('p', {class:'calc-explain'}, before); p.parentNode.insertBefore(lead, p); }
+      p.parentNode.insertBefore(box, p);
+      if (plainAfter) { var tail = T.H('p', {class:'calc-after'}, after.replace(/^\s*[.,;:]?\s*/, '')); p.parentNode.insertBefore(tail, p); }
+      p.remove();
+    });
+  };
 
   /* ---------- popover ---------- */
   T.tips = function () {
@@ -1963,6 +2152,36 @@ function progress() { var box = $('#progBox'); if (!box) return; function draw()
   box.innerHTML = h + '<p class="small">Soal latihan yang sudah dijawab: <b>' + a + '</b>. <a href="latsol.html">Buka latihan →</a></p>';
 } draw(); document.addEventListener('change', function (e) { if (e.target.closest('.done')) draw(); }); }
 
+function learningScaffold() {
+  var guides = {
+    t1:{why:'Keputusan tambang mengikat modal besar pada aset dan cadangan yang tidak fleksibel. Karena hasil baru diterima kemudian dan penuh ketidakpastian, keputusan harus memisahkan fakta, asumsi, risiko, dan preferensi investor.',flow:'Mulai dari tujuan investor → identifikasi alternatif → petakan biaya, manfaat, waktu, dan risiko → tentukan kriteria keputusan → bandingkan alternatif pada dasar yang sama.',link:'Bab ini memberi bahasa masalah. Nilai waktu uang di Bab 2 mengubah bahasa tersebut menjadi model kuantitatif.'},
+    t2:{why:'Satu rupiah hari ini dapat diinvestasikan dan lebih pasti daripada satu rupiah di masa depan. Bunga adalah harga pertukaran daya beli antarwaktu.',flow:'Samakan periode → tandai P, F, A, i, n → tentukan bunga sederhana/majemuk → gambar timeline → pindahkan semua nilai ke tanggal pembanding.',link:'Konsep ini melahirkan enam faktor bunga di Bab 3 dan menjadi mesin semua NPV, IRR, cicilan, serta discounted payback.'},
+    t3:{why:'Faktor bunga hanyalah singkatan dari proses memajemukkan atau mendiskontokan. Memahami asalnya mencegah salah memilih kolom tabel.',flow:'Kenali pola kas → pilih tanggal tujuan → tulis persamaan ekuivalensi → pilih faktor → baca baris n dan kolom i → kalikan nilai yang diketahui → cek faktor kebalikannya.',link:'Faktor-faktor ini dipakai langsung dalam PW/AW/FW, NPV, pinjaman, depresiasi ekonomi, dan evaluasi alternatif.'},
+    t4:{why:'Kriteria sederhana menjawab sisi yang berbeda: Average ROR melihat rata-rata, PBP melihat kecepatan modal kembali, sedangkan discounted PBP mulai memasukkan nilai waktu uang.',flow:'Bangun kas tiap alternatif → hitung rata-rata tanpa diskonto bila diminta → buat kumulatif biasa → diskontokan kas → buat kumulatif PV → bandingkan hasil dan keterbatasan.',link:'Kekurangan ukuran sederhana ini menjelaskan mengapa Bab 5 mengutamakan NPV dan analisis inkremental.'},
+    t5:{why:'NPV mengukur pertambahan kekayaan pada MARR; IRR mencari tingkat pengembalian internal; BCR/PVR menormalkan manfaat terhadap biaya. Mereka memakai data sama tetapi menjawab pertanyaan berbeda.',flow:'Tetapkan MARR dan sudut pandang → diskontokan semua kas → jumlahkan NPV → bila perlu ubah ke AW/FW → cari IRR dengan dua NPV yang mengapit nol → gunakan NPV inkremental untuk alternatif eksklusif.',link:'Bab 6 memastikan kas dan tingkat diskonto sama-sama nominal atau sama-sama riil; Bab 10 menguji ketahanan hasil.'},
+    inc:{why:'Kelayakan individual tidak cukup untuk memilih di antara alternatif. Analisis inkremental menilai apakah tambahan modal dari pilihan dasar ke pilihan yang lebih mahal menghasilkan return minimum.',flow:'Uji masing-masing → urutkan investasi → bentuk kas penantang dikurangi dasar → evaluasi selisih dengan NPV/IRR/PVR → pertahankan pemenang → ulangi.',link:'Week 8 adalah jembatan dari alat evaluasi Week 1-7 menuju keputusan inti UAS: reinvestasi, replacement, leverage, dan portofolio modal terbatas.'},
+    t6:{why:'Inflasi mengubah daya beli umum; eskalasi mengubah harga komponen tertentu. Kesalahan paling berbahaya adalah mencampur kas nominal dengan tingkat diskonto riil.',flow:'Tentukan tahun dasar → eskalasikan tiap komponen dengan lajunya → pilih analisis nominal atau riil → konversi tingkat diskonto bila perlu → hitung NPV → verifikasi dua pendekatan memberi NPV sama.',link:'Kas nominal ini mengalir ke model pajak dan proyek pada Bab 7-11.'},
+    t7:{why:'Laba bukan kas. Depresiasi, amortisasi, dan deplesi mengalokasikan basis biaya untuk pajak tetapi tidak mengeluarkan kas pada tahun pembebanannya.',flow:'Pisahkan kas nyata dan nonkas → tentukan basis, nilai sisa, dan umur → hitung jadwal penyusutan → hitung laba kena pajak → hitung pajak → tambahkan kembali beban nonkas → masukkan capex dan modal kerja.',link:'Jadwal ini menjadi inti cash flow setelah pajak, analisis leverage, dan studi kasus UAS.'},
+    t8:{why:'Royalti biasanya dibayar atas volume, nilai, atau laba; pajak dibayar atas laba kena pajak. Urutan perhitungan menentukan kas bersih.',flow:'Tentukan basis royalti → hitung penerimaan kotor → kurangi royalti dan biaya yang diakui → kurangi depresiasi untuk laba kena pajak → hitung pajak → tambah kembali depresiasi untuk kas.',link:'Bab ini melengkapi model operasi Bab 7 dan dipakai penuh pada studi kasus Bab 11.'},
+    t9:{why:'Keputusan mengganti alat harus melihat biaya peluang aset lama dan arus kas incremental, bukan harga historis. Hutang mengubah pembagian dan timing kas antara proyek, kreditur, dan pemegang saham.',flow:'Definisikan defender/challenger → abaikan sunk cost → masukkan nilai jual kini sebagai opportunity cost → susun kas incremental → pilih umur pembanding → pisahkan project cash flow dan equity cash flow.',link:'WACC konsisten dengan project cash flow; cost of equity konsisten dengan equity cash flow. Jangan mencampur keduanya.'},
+    t10:{why:'Satu NPV dasar menyembunyikan ketidakpastian. Sensitivitas menunjukkan input mana yang mampu membalik keputusan dan seberapa besar ruang aman proyek.',flow:'Tetapkan base case → ubah satu input untuk sensitivitas deterministik → hitung ulang seluruh model → ukur perubahan output → urutkan pengaruh → gunakan distribusi dan simulasi bila probabilitas tersedia.',link:'Analisis ini tidak menggantikan NPV; ia menguji kekuatan keputusan NPV terhadap ketidakpastian.'},
+    t11:{why:'Studi kasus menyatukan produksi, recovery, harga, biaya, eskalasi, royalti, pajak, depresiasi, pembiayaan, dan terminal value. Kesalahan satu definisi menyebar ke semua hasil.',flow:'Buat ledger asumsi → konversi data teknis menjadi volume jual → bangun pendapatan dan biaya per tahun → susun pajak → bentuk kas proyek/ekuitas → evaluasi → uji sensitivitas → tulis keputusan dan batasannya.',link:'Gunakan bab ini sebagai latihan transfer: tutup jawaban, bangun model sendiri, lalu audit selisih baris demi baris.'},
+    t12:{why:'Lembar rumus adalah indeks pengingat, bukan pengganti pemahaman. Setiap rumus harus selalu dihubungkan dengan timeline dan definisi variabel.',flow:'Sebutkan apa yang diketahui → gambar pola kas → pilih rumus → definisikan simbol → substitusi dengan unit → hitung → cek tanda dan skala.',link:'Jika sebuah rumus terasa asing, kembali ke bab asalnya dan turunkan dari ekuivalensi kas.'}
+  };
+  $$('.panel').forEach(function (panel) {
+    var g = guides[panel.id]; if (!g) return;
+    $$('details.topic', panel).forEach(function (card) {
+      if ($('.coach', card)) return;
+      var body = $('.body', card), title = $('h3', card).textContent;
+      var box = H('div', {class:'learn coach'}, '<h4>Cara memahami: ' + title + '</h4><p><b>Intuisi bab.</b> ' + g.why + '</p><p><b>Alur penyelesaian.</b> ' + g.flow + '</p><p><b>Hubungan konsep.</b> ' + g.link + '</p>');
+      body.insertBefore(box, body.firstChild);
+      if (body.textContent.indexOf('$') >= 0 || body.innerHTML.indexOf('fml') >= 0) {
+        var chk = H('div', {class:'check coach'}, '<b>Sebelum memakai rumus:</b> sebutkan arti dan unit setiap simbol, pastikan periode $i$ sama dengan periode $n$, jelaskan posisi kas pada timeline, lalu hitung tanpa membulatkan terlalu dini.');
+        body.insertBefore(chk, box.nextSibling);
+      }
+    });
+  });
+}
 function frameCards() {
   var done = T.store.get(KEY, {});
   $$('.panel').forEach(function (p) {
@@ -1983,7 +2202,7 @@ function frameCards() {
 }
 window.NT = { mine: mine, BASE: BASE, npv: npv, irrs: irrs, depAll: depAll, evalCF: evalCF };
 window.addEventListener('DOMContentLoaded', function () {
-  T.math(document.body);
+  learningScaffold(); T.calcLayout(document.body); T.math(document.body);
   T.tips(); frameCards(); T.mcq(); T.sw(); T.steps(); T.picks(P);
   [wEV, wPrefer, wRatio, wSC, wEff, wTL, wFactor, wGrad, wTable, wCCP, wEval, wCross, wFisher, wEsc, wMargin, wDep, wRoy, wLoan, wWacc, wMine, wTornado, wRorSens, wENPV, wMC, progress].forEach(function (f) { try { f(); } catch (e) { setTimeout(function () { throw e; }); } });
   T.gloss('details.topic > .body, .intro .lead');

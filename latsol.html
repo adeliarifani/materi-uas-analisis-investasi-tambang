@@ -310,7 +310,7 @@ tr.neg td.v{color:var(--bad)}
 <div class="pkbar"><div class="wrap"><button type="button" data-pk="U"><b>Inti UAS</b><span>Week 8 + UAS historis</span></button><button type="button" data-pk="V"><b>Variasi pola UAS</b><span>Paket 1 sampai 4</span></button><button type="button" data-pk="G"><b>Pilihan ganda penuh</b><span>Pilgan A dan B</span></button></div></div>
 <nav class="tabs"><div class="wrap" role="tablist"><button data-tab="w8" data-pk="U">Week 8 · Inkremental</button><button data-tab="uas" data-pk="U">UAS 2024/2025</button><button data-tab="v1" data-pk="V">Variasi 1</button><button data-tab="v2" data-pk="V">Variasi 2</button><button data-tab="v3" data-pk="V">Variasi 3</button><button data-tab="v4" data-pk="V">Variasi 4 (materi dosen)</button><button data-tab="a" data-pk="G">Pilgan A</button><button data-tab="b" data-pk="G">Pilgan B</button></div></nav>
 <main><div class="wrap">
-<div class="how"><b>Cara pakai.</b> Pilihan ganda satu jawaban: klik, penjelasan langsung muncul. Pilihan ganda <b>bisa lebih dari satu jawaban</b>: tandai semua opsi yang benar, tekan <b>Periksa</b>; benar jika himpunan jawabanmu tepat sama. Skor gaya UAS: benar +2,5, salah −0,5, kosong 0. Isian: angka boleh pakai koma atau titik desimal. Esai: tulis jawaban, buka jawaban model, centang poin yang sudah kamu tulis (benar jika minimal 70%). Progres tersimpan di browser ini.<br><span class="small muted">Kunci UAS diturunkan sendiri dari materi dan hitungan, bukan kunci resmi. Label keyakinan: <span class="conf c1">yakin</span> <span class="conf c2">cukup yakin</span> <span class="conf c3">bisa diperdebatkan</span>.</span></div>
+<div class="how"><b>Cara pakai.</b> Pilihan ganda satu jawaban: klik, penjelasan langsung muncul. Pilihan ganda <b>bisa lebih dari satu jawaban</b>: tandai semua opsi yang benar, tekan <b>Periksa</b>; benar jika himpunan jawabanmu tepat sama. Tombol <b>Lihat kunci</b> hanya membuka pembahasan dan <b>tidak memengaruhi skor</b>. Skor gaya UAS: benar +2,5, salah −0,5, kosong 0. Isian: angka boleh pakai koma atau titik desimal. Esai: tulis jawaban, buka jawaban model, centang poin yang sudah kamu tulis (benar jika minimal 70%). Progres tersimpan di browser ini.<br><span class="small muted">Kunci UAS diturunkan sendiri dari materi dan hitungan, bukan kunci resmi. Label keyakinan: <span class="conf c1">yakin</span> <span class="conf c2">cukup yakin</span> <span class="conf c3">bisa diperdebatkan</span>.</span></div>
 <section class="panel" id="w8"></section>
 <section class="panel" id="uas"></section>
 <section class="panel" id="v1"></section>
@@ -672,6 +672,16 @@ window.IMK_GLOSS = [
   var NAMA = { ki: 'Konsep Investasi', tv: 'Nilai Waktu Uang', pd: 'Persamaan Dasar', ep: 'Evaluasi Proyek I', nv: 'NPV, IRR, BCR', ix: 'Analisis Inkremental', 'in': 'Inflasi & Eskalasi', dp: 'Depresiasi', rp: 'Pajak & Royalti', lv: 'Leverage & WACC', sn: 'Sensitivitas & Risiko', cf: 'Aliran Kas Tambang' };
   var CONF = { 1: '<span class="conf c1">yakin</span>', 2: '<span class="conf c2">cukup yakin</span>', 3: '<span class="conf c3">bisa diperdebatkan</span>' };
   var saved = T.store.get('ait.lobj', {}), fs = T.store.get('ait.lfill', {});
+  /* Versi lama menyimpan klik "Lihat kunci" pada soal jamak sebagai [] lalu
+     menghitungnya sebagai salah. Array kosong tidak mungkin berasal dari tombol
+     Periksa karena pemeriksa mewajibkan minimal satu pilihan, jadi aman dibuang. */
+  var removedFalseAttempts = 0;
+  Object.keys(saved).forEach(function (key) {
+    if (/\.m\d+$/.test(key) && Array.isArray(saved[key]) && saved[key].length === 0) {
+      delete saved[key]; removedFalseAttempts++;
+    }
+  });
+  if (removedFalseAttempts) T.store.set('ait.lobj', saved);
   function norm(v) { return String(v).replace(/\s+/g, ' ').trim().toLowerCase().replace(/[“”]/g, '"').replace(/[‘’]/g, "'"); }
   function num(s) {
     s = String(s).trim().replace(/\s/g, '').replace(/^rp/i, '').replace(/%$/, '');
@@ -732,19 +742,23 @@ window.IMK_GLOSS = [
           b.addEventListener('click', function () { if (b.disabled) return; var p = pick.indexOf(j); if (p >= 0) pick.splice(p, 1); else pick.push(j); b.classList.toggle('pick', p < 0); });
           wrap.appendChild(b);
         });
-        function answer(sel, store) {
-          var ok = same(sel, it.k);
+        function answer(sel, store, revealOnly) {
+          var ok = !revealOnly && same(sel, it.k);
           $$('button', wrap).forEach(function (b) { var j = +b.getAttribute('data-j'); b.disabled = true; b.classList.remove('pick'); var key = it.k.indexOf(j) >= 0, me = sel.indexOf(j) >= 0; if (key && me) b.classList.add('right'); else if (me) b.classList.add('wrong'); else if (key) b.classList.add('miss'); });
           $$('.ctl button', q).forEach(function (b) { b.hidden = true; });
-          q.classList.add(ok ? 'ok' : 'no'); wy.hidden = false;
-          var h = (ok ? '<b class="good">Tepat.</b> ' : '<b class="bad">Belum tepat.</b> ') + 'Kunci: <b>' + it.k.map(function (x) { return 'abcdefg'[x]; }).join(', ') + '</b> ' + (CONF[it.conf] || '') + '<br>' + it.why + '<div style="margin-top:7px"><b>Pembahasan tiap opsi</b><ul>';
+          q.classList.remove('ok', 'no', 'review');
+          q.classList.add(revealOnly ? 'review' : (ok ? 'ok' : 'no')); wy.hidden = false;
+          var verdict = revealOnly
+            ? '<b class="muted">Kunci dibuka — tidak dihitung sebagai jawaban.</b> '
+            : (ok ? '<b class="good">Tepat.</b> ' : '<b class="bad">Belum tepat.</b> ');
+          var h = verdict + 'Kunci: <b>' + it.k.map(function (x) { return 'abcdefg'[x]; }).join(', ') + '</b> ' + (CONF[it.conf] || '') + '<br>' + it.why + '<div style="margin-top:7px"><b>Pembahasan tiap opsi</b><ul>';
           it.o.forEach(function (o, j) { var key = it.k.indexOf(j) >= 0; h += '<li class="' + (key ? 'ok' : 'no') + '"><b>' + 'abcdefg'[j] + '. ' + (key ? 'Benar' : 'Salah') + '</b>' + (sel.indexOf(j) >= 0 ? ' (kamu pilih)' : '') + ': ' + it.r[j] + '</li>'; });
           wy.innerHTML = h + '</ul></div><div class="audit-answer"><b>Audit jawaban:</b> cocokkan kata kunci soal dengan definisi, cek tiap opsi secara independen, dan bila hasil bergantung pada konvensi pastikan konvensi itu disebutkan. Kunci historis di sini bukan kunci resmi.</div>'; T.calcLayout(wy); T.math(wy);
           if (store) { saved[qid] = sel.slice(); save(); head(); }
         }
-        $('.ck', q).addEventListener('click', function () { if (!pick.length) { wy.hidden = false; wy.innerHTML = '<span class="muted">Pilih minimal satu opsi dulu.</span>'; return; } answer(pick, true); });
-        $('.sh', q).addEventListener('click', function () { answer([], true); });
-        L.appendChild(q); if (saved[qid] !== undefined) answer(saved[qid], false);
+        $('.ck', q).addEventListener('click', function () { if (!pick.length) { wy.hidden = false; wy.innerHTML = '<span class="muted">Pilih minimal satu opsi dulu.</span>'; return; } answer(pick, true, false); });
+        $('.sh', q).addEventListener('click', function () { answer(pick, false, true); });
+        L.appendChild(q); if (saved[qid] !== undefined) answer(saved[qid], false, false);
       });
     }
     function list() {
